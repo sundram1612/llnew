@@ -1,10 +1,13 @@
 import { prisma } from "@/lib/db";
+import { ensureLibraryBootstrapped } from "@/lib/db/bootstrap";
 import { getCurrentUser } from "@/lib/auth/session";
 import Link from "next/link";
 import InteractiveShiftExplorer from "@/components/landing/InteractiveShiftExplorer";
 import InteractiveFeatures from "@/components/landing/InteractiveFeatures";
 import LogoutButton from "@/components/auth/LogoutButton";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+
+export const dynamic = "force-dynamic";
 import { 
   Building2, 
   Clock, 
@@ -19,6 +22,8 @@ import {
 } from "lucide-react";
 
 export default async function HomePage() {
+  await ensureLibraryBootstrapped();
+
   const [currentUser, zones, totalResources, activeBookings, location, settings] = await Promise.all([
     getCurrentUser(),
     prisma.zone.findMany({

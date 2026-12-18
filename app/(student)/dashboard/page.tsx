@@ -5,6 +5,8 @@ import { prisma } from "@/lib/db";
 import TimelineGrid from "@/components/booking/TimelineGrid";
 import LogoutButton from "@/components/auth/LogoutButton";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+
+export const dynamic = "force-dynamic";
 import MyBookingsList from "@/components/student/MyBookingsList";
 import { 
   Building2, 
@@ -26,9 +28,7 @@ export default async function DashboardPage() {
     redirect("/login");
   }
 
-  if (user.role === "ADMIN") {
-    redirect("/admin");
-  }
+  const isAdminPreview = user.role === "ADMIN";
 
   // Fetch student's upcoming bookings
   const myBookings = await prisma.booking.findMany({
@@ -61,12 +61,21 @@ export default async function DashboardPage() {
               </span>
             </Link>
             <span className="px-2 py-0.5 text-[11px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 rounded-full">
-              Student Portal
+              {isAdminPreview ? "Student View (Admin)" : "Student Portal"}
             </span>
           </div>
 
           <div className="flex items-center gap-4">
             <ThemeToggle />
+            {isAdminPreview && (
+              <Link
+                href="/admin"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-purple-300 hover:text-white bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 transition"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>Admin Console</span>
+              </Link>
+            )}
             <div className="text-right hidden sm:block">
               <p className="text-xs font-semibold text-white">{user.fullName}</p>
               <p className="text-[11px] text-slate-400">{user.email}</p>
