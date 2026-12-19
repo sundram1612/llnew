@@ -8,6 +8,7 @@ import ThemeToggle from "@/components/theme/ThemeToggle";
 
 export const dynamic = "force-dynamic";
 import MyBookingsList from "@/components/student/MyBookingsList";
+import ProfileModalTrigger from "@/components/student/ProfileModalTrigger";
 import { 
   Building2, 
   Calendar, 
@@ -76,10 +77,12 @@ export default async function DashboardPage() {
                 <span>Admin Console</span>
               </Link>
             )}
-            <div className="text-right hidden sm:block">
-              <p className="text-xs font-semibold text-white">{user.fullName}</p>
-              <p className="text-[11px] text-slate-400">{user.email}</p>
-            </div>
+            <ProfileModalTrigger
+              initialFullName={user.fullName}
+              email={user.email}
+              studentId={user.studentId}
+              initialPhone={user.phone}
+            />
             <LogoutButton />
           </div>
         </div>

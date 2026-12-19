@@ -13,6 +13,7 @@ const globalForBootstrap = globalThis as unknown as {
  *
  * Safe to call on every cold start; exits immediately once initialized.
  */
+
 export async function ensureLibraryBootstrapped(): Promise<void> {
   if (globalForBootstrap.__studyspotBootstrapped) return;
 

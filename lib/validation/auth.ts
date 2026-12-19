@@ -5,6 +5,8 @@ export const loginSchema = z
     identifier: z.string().trim().min(2, "Please enter your email or Student ID").optional(),
     email: z.string().trim().min(2, "Please enter your email or Student ID").optional(),
     password: z.string().min(6, "Password must be at least 6 characters"),
+    captchaToken: z.string().min(1, "Please wait for CAPTCHA to load and try again"),
+    captchaInput: z.string().trim().min(1, "Please enter the CAPTCHA code"),
   })
   .refine((data) => Boolean(data.identifier || data.email), {
     message: "Please enter your email or Student ID",

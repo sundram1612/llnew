@@ -5,30 +5,46 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Building2, Lock, Mail, ArrowRight, ShieldCheck, UserCheck, AlertCircle, Loader2, Eye, EyeOff } from "lucide-react";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import CaptchaField from "@/components/auth/CaptchaField";
 
 export default function LoginPage() {
   const router = useRouter();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaInput, setCaptchaInput] = useState("");
+  const [captchaRefreshKey, setCaptchaRefreshKey] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!captchaToken || !captchaInput.trim()) {
+      setError("Please enter the CAPTCHA verification code.");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier, password }),
+        body: JSON.stringify({
+          identifier,
+          password,
+          captchaToken,
+          captchaInput: captchaInput.trim(),
+        }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
+        setCaptchaRefreshKey((k) => k + 1);
         throw new Error(data.error?.message || "Invalid credentials");
       }
 
@@ -160,9 +176,16 @@ export default function LoginPage() {
               </div>
             </div>
 
+            <CaptchaField
+              value={captchaInput}
+              onChange={setCaptchaInput}
+              onTokenChange={setCaptchaToken}
+              refreshKey={captchaRefreshKey}
+            />
+
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !captchaToken}
               className="w-full mt-2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (

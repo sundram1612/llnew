@@ -1,0 +1,231 @@
+text,intent
+hi,greeting
+hello,greeting
+hey there,greeting
+good morning,greeting
+good afternoon,greeting
+good evening,greeting
+namaste,greeting
+hii,greeting
+hey assistant,greeting
+hello studyspot,greeting
+yo,greeting
+hi bot,greeting
+greetings,greeting
+hey can you help me,greeting
+hello there how are you,greeting
+whats up,greeting
+hi good morning,greeting
+hey good evening,greeting
+show my current shift,my_bookings
+what is my booking,my_bookings
+my bookings please,my_bookings
+which seat did i book,my_bookings
+check my reservation,my_bookings
+show my upcoming study shifts,my_bookings
+do i have a seat booked,my_bookings
+what seat is assigned to me,my_bookings
+tell me my shift timings,my_bookings
+where is my seat,my_bookings
+list my active bookings,my_bookings
+my reserved seat,my_bookings
+did i book a seat already,my_bookings
+show my seat number,my_bookings
+view my shift details,my_bookings
+what are my active reservations,my_bookings
+am i booked for today,my_bookings
+my study schedule,my_bookings
+can you show my booking reference,my_bookings
+which shift am i in,my_bookings
+when is it least crowded,quietest_time
+quietest time to study,quietest_time
+best time to come to the library,quietest_time
+what are the peak hours,quietest_time
+when is the library empty,quietest_time
+when is there less crowd,quietest_time
+most vacant shift,quietest_time
+which hours are busiest,quietest_time
+recommend a quiet 4 hour window,quietest_time
+when should i study for peace,quietest_time
+least busy shift today,quietest_time
+when is occupancy lowest,quietest_time
+off peak hours in library,quietest_time
+what time has maximum free seats,quietest_time
+suggest a peaceful study time,quietest_time
+when is it super crowded,quietest_time
+free-est hours of the day,quietest_time
+quiet study window,quietest_time
+best shift with low crowd,quietest_time
+which time slot is calmest,quietest_time
+any boys seat free at 9 pm,seat_availability
+any girls seat free right now,seat_availability
+how many seats are vacant now,seat_availability
+is there an open seat in boys compartment,seat_availability
+are there free seats in the morning,seat_availability
+check seat availability for evening,seat_availability
+do you have vacant desks at 2 pm,seat_availability
+girls section availability at 8 am,seat_availability
+boys section open seats tonight,seat_availability
+how many vacant seats left,seat_availability
+is any seat available at 12 am,seat_availability
+find me a free seat at 4 pm,seat_availability
+what seats are open right now,seat_availability
+any spot available in boys area,seat_availability
+any space left in girls compartment,seat_availability
+check vacant seats for afternoon,seat_availability
+show available desks now,seat_availability
+are seats free during dawn shift,seat_availability
+how many girls seats available at 10 am,seat_availability
+how many boys seats free at 6 pm,seat_availability
+late night seat availability,seat_availability
+is there space to sit right now,seat_availability
+any open seats today,seat_availability
+count of free seats,seat_availability
+how do i book a seat,how_to_book
+how to reserve a study slot,how_to_book
+steps to book a desk,how_to_book
+how can i get a seat,how_to_book
+guide me to book a shift,how_to_book
+what is the booking process,how_to_book
+how do ongoing shifts work,how_to_book
+can i reserve a seat for 4 hours,how_to_book
+where do i click to book,how_to_book
+explain seat reservation rules,how_to_book
+want to book a new shift,how_to_book
+how to assign myself a seat,how_to_book
+process for booking library seat,how_to_book
+is booking permanent or daily,how_to_book
+how long can i reserve a seat,how_to_book
+tell me how to grab a slot,how_to_book
+i want to reserve a chair,how_to_book
+how to take a seat in boys section,how_to_book
+how do i cancel a booking,how_to_cancel
+how to cancel my shift,how_to_cancel
+i want to leave my seat,how_to_cancel
+how to release my reserved seat,how_to_cancel
+where is the cancel button,how_to_cancel
+drop my current reservation,how_to_cancel
+vacate my seat now,how_to_cancel
+remove my study shift,how_to_cancel
+cancel my upcoming booking,how_to_cancel
+steps to free up my seat,how_to_cancel
+can i stop my ongoing shift,how_to_cancel
+i no longer need my seat,how_to_cancel
+how to give up my desk,how_to_cancel
+how do i quit my booked slot,how_to_cancel
+cancel reservation please,how_to_cancel
+how to remove myself from a shift,how_to_cancel
+can i login with my student id,login_help
+how do i sign in,login_help
+how to register a new account,login_help
+how to create student account,login_help
+what is the captcha rule,login_help
+why is captcha failing,login_help
+is captcha case sensitive,login_help
+how do i get a student id,login_help
+where do i sign up,login_help
+cant log into my account,login_help
+login using roll id,login_help
+do i need email to login,login_help
+forgot my password help,login_help
+how to change my name or phone,login_help
+how to edit my profile details,login_help
+sign in instructions,login_help
+account creation process,login_help
+where is the login page,login_help
+library timings,hours_location
+what are the opening hours,hours_location
+when does the library close,hours_location
+is the library open 24/7,hours_location
+where is studyspot located,hours_location
+which floor is the library on,hours_location
+what compartments are available,hours_location
+do you have separate boys and girls sections,hours_location
+how many total seats are there,hours_location
+library address and floor,hours_location
+is it open at midnight,hours_location
+facility details and sections,hours_location
+boys and girls room info,hours_location
+what are your operating hours,hours_location
+open on sundays too,hours_location
+tell me about the ground floor facility,hours_location
+how many seats in boys compartment,hours_location
+how many seats in girls compartment,hours_location
+what floor is studyspot on,hours_location
+tell me library timings,hours_location
+what time does library open,hours_location
+what time does library close,hours_location
+is it open 24 hours,hours_location
+is it open at night,hours_location
+where is the study hall located,hours_location
+library location details,hours_location
+boys and girls compartment details,hours_location
+total capacity of library,hours_location
+my current booking status,my_bookings
+check my active shift,my_bookings
+which desk is mine,my_bookings
+show my booked seat,my_bookings
+what is my booking id,my_bookings
+cancel my seat right now,how_to_cancel
+how to undo my booking,how_to_cancel
+remove my booked seat,how_to_cancel
+release my shift,how_to_cancel
+stop my shift reservation,how_to_cancel
+namaskar,greeting
+good eve,greeting
+hello ji,greeting
+heyy,greeting
+kya haal hai,greeting
+start chat,greeting
+mera shift dikhao,my_bookings
+meri booking batao,my_bookings
+mera seat number kya hai,my_bookings
+maine kaunsi seat book ki hai,my_bookings
+my current shift status,my_bookings
+show my seat,my_bookings
+what seat did i get,my_bookings
+sabse kam bheed kab hoti hai,quietest_time
+library kab khali rehti hai,quietest_time
+padhne ka sabse shant time,quietest_time
+less crowd timing,quietest_time
+lowest occupancy window,quietest_time
+quietest shift,quietest_time
+peaceful hours,quietest_time
+boys me seat khali hai kya,seat_availability
+girls me koi seat free hai,seat_availability
+abhi kitni seat khali hai,seat_availability
+kal raat 9 baje boys seat available hai,seat_availability
+is any seat avalable tomorrow,seat_availability
+vacant seatss in boys,seat_availability
+check free seats,seat_availability
+show available seats,seat_availability
+any spot free tonight,seat_availability
+boys section free desks,seat_availability
+girls section open right now,seat_availability
+seat kaise book kare,how_to_book
+mujhe seat book karni hai,how_to_book
+naya shift book kaise karu,how_to_book
+how to bok a seat,how_to_book
+book desk steps,how_to_book
+can i book daily shift,how_to_book
+how does seat reservation work,how_to_book
+seat cancel karni hai,how_to_cancel
+apna shift cancel kaise karu,how_to_cancel
+how to cancle booking,how_to_cancel
+cancel my desk,how_to_cancel
+leave booked seat,how_to_cancel
+free my seat please,how_to_cancel
+login kaise kare,login_help
+student id se login kar sakte hai kya,login_help
+account kaise banaye,login_help
+captcha galat kyu aa raha hai,login_help
+new student registration help,login_help
+cant sign in captcha error,login_help
+how to update my phone number,login_help
+library kitne baje khulti hai,hours_location
+library kahan hai,hours_location
+24 ghante khuli rehti hai kya,hours_location
+library timming,hours_location
+boys aur girls section alag hai kya,hours_location
+ground floor seat capacity,hours_location
+study hall timings,hours_location

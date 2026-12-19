@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { loginSchema } from "@/lib/validation/auth";
 import { verifyPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
+import { verifyCaptchaChallenge } from "@/lib/auth/captcha";
 
 export async function POST(req: Request) {
   try {
@@ -12,6 +13,17 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: { code: "VALIDATION_ERROR", message: parsed.error.issues[0]?.message || "Invalid input" } },
+        { status: 400 }
+      );
+    }
+
+    const isCaptchaValid = await verifyCaptchaChallenge(
+      parsed.data.captchaToken,
+      parsed.data.captchaInput
+    );
+    if (!isCaptchaValid) {
+      return NextResponse.json(
+        { error: { code: "INVALID_CAPTCHA", message: "Invalid or expired CAPTCHA code. Please try again." } },
         { status: 400 }
       );
     }
